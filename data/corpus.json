@@ -1,0 +1,145 @@
+{
+  "version": "2026-11-30.2",
+  "reviewed_on": "2026-11-30",
+  "sections": [
+    {
+      "id": "task-troubleshoot",
+      "topic": "Tasks",
+      "title": "Scheduled task did not run",
+      "url": "https://docs.snowflake.com/en/user-guide/tasks-ts",
+      "paragraphs": [
+        "Start with the TASK_HISTORY table function. Inspect the scheduled time, completion time, run state, and any error code or message. For a child task, check whether its predecessor finished successfully.",
+        "Check whether the task is suspended using SHOW TASKS or DESCRIBE TASK. New tasks start suspended. An authorized operator can use ALTER TASK … RESUME to let a task follow its schedule. EXECUTE TASK can trigger a standalone or root task manually."
+      ]
+    },
+    {
+      "id": "task-history",
+      "topic": "Tasks",
+      "title": "Task history states and query IDs",
+      "url": "https://docs.snowflake.com/en/sql-reference/functions/task_history",
+      "paragraphs": [
+        "TASK_HISTORY reports SKIPPED when a started run's WHEN condition evaluates to false. In that case the task SQL is not executed. A timed-out task is recorded as FAILED. Look at ERROR_CODE and ERROR_MESSAGE when investigating a failure.",
+        "Use the QUERY_ID from TASK_HISTORY to look up the statement in QUERY_HISTORY for execution details."
+      ]
+    },
+    {
+      "id": "triggered-tasks",
+      "topic": "Tasks",
+      "title": "Event-triggered task execution",
+      "url": "https://docs.snowflake.com/en/user-guide/tasks-triggered",
+      "paragraphs": [
+        "A triggered task watches a stream for new change data. After you resume it, the task checks for changes since its last execution. If none are present, it can skip execution without using compute.",
+        "Each triggered task runs at most one instance concurrently. If additional changes accumulate while it is busy, the task checks for those changes after the current run finishes."
+      ]
+    },
+    {
+      "id": "stream-offset",
+      "topic": "Streams",
+      "title": "Change data capture and stream offsets",
+      "url": "https://docs.snowflake.com/en/user-guide/streams-intro",
+      "paragraphs": [
+        "A plain SELECT can inspect a stream without advancing its offset. To consume the change records and move the offset, use the stream in a DML transaction that commits successfully.",
+        "Use separate streams when more than one consumer needs to process the same table changes independently. Each stream maintains its own offset. If two consumers share a stream, a committed consumption changes what the next consumer sees."
+      ]
+    },
+    {
+      "id": "stream-staleness",
+      "topic": "Streams",
+      "title": "Stream staleness and data retention",
+      "url": "https://docs.snowflake.com/en/user-guide/streams-intro#data-retention-period-and-staleness",
+      "paragraphs": [
+        "A stream goes stale once its offset is outside the available change history. Check STALE and STALE_AFTER with SHOW STREAMS. Plan to consume changes before STALE_AFTER.",
+        "Recreate a stale stream to capture new changes. Recreating it does not restore previously unconsumed changes. Identify an independent backfill source if those missed records matter."
+      ]
+    },
+    {
+      "id": "stream-has-data",
+      "topic": "Streams",
+      "title": "False positives from SYSTEM$STREAM_HAS_DATA",
+      "url": "https://docs.snowflake.com/en/sql-reference/functions/system_stream_has_data",
+      "paragraphs": [
+        "SYSTEM$STREAM_HAS_DATA can report TRUE even when a SELECT returns no change rows. The function compares version metadata. For a stream on a view, changes to underlying tables can trigger it even if those rows would be filtered out by the view.",
+        "On an empty stream, calling SYSTEM$STREAM_HAS_DATA and receiving FALSE can prevent staleness. When it returns TRUE, the documentation recommends consuming the stream in a DML operation to advance the offset, including in a false-positive case."
+      ]
+    },
+    {
+      "id": "copy-validate",
+      "topic": "Ingestion",
+      "title": "Validate staged input before loading",
+      "url": "https://docs.snowflake.com/en/sql-reference/sql/copy-into-table",
+      "paragraphs": [
+        "Use COPY INTO <table> with VALIDATION_MODE = RETURN_ALL_ERRORS to inspect parsing and conversion errors in staged files before inserting rows. Validation checks the input without loading it.",
+        "VALIDATION_MODE is unsupported on a COPY statement that transforms data while loading. Validate the untransformed input independently, then test transformation logic separately."
+      ]
+    },
+    {
+      "id": "copy-past-errors",
+      "topic": "Ingestion",
+      "title": "Inspect errors from a past COPY job",
+      "url": "https://docs.snowflake.com/en/sql-reference/functions/validate",
+      "paragraphs": [
+        "For a supported prior COPY INTO <table> execution, use the VALIDATE table function with the same target table and the COPY query ID as JOB_ID. That can expose multiple load errors from the earlier execution.",
+        "VALIDATE does not return results for the default ON_ERROR = ABORT_STATEMENT behavior, and it does not support COPY jobs that transform the loaded data."
+      ]
+    },
+    {
+      "id": "copy-history",
+      "topic": "Ingestion",
+      "title": "Find recent bulk COPY and Snowpipe file-load history",
+      "url": "https://docs.snowflake.com/en/sql-reference/functions/copy_history",
+      "paragraphs": [
+        "Call the Information Schema COPY_HISTORY table function with a target table and start time to inspect up to 14 days of load activity. It covers both bulk COPY INTO <table> and Snowpipe.",
+        "Review the filename, load status, parsed and loaded row counts, and first error details for the affected file. A file record and a statement query record serve different purposes."
+      ]
+    },
+    {
+      "id": "query-queue",
+      "topic": "Performance",
+      "title": "Warehouse provisioning and overload queues",
+      "url": "https://docs.snowflake.com/en/sql-reference/account-usage/query_history",
+      "paragraphs": [
+        "In QUERY_HISTORY, QUEUED_PROVISIONING_TIME measures the wait for compute following warehouse creation, resume, or resize. QUEUED_OVERLOAD_TIME instead measures the wait caused by concurrent demand exceeding the warehouse's available capacity.",
+        "Compare the queue values with EXECUTION_TIME to separate waiting for capacity from time spent running SQL. Queue statistics are in milliseconds."
+      ]
+    },
+    {
+      "id": "query-history-fresh",
+      "topic": "Performance",
+      "title": "Recent query history versus Account Usage delay",
+      "url": "https://docs.snowflake.com/en/sql-reference/functions/query_history",
+      "paragraphs": [
+        "To look up a recent SQL statement just after a run, use the Information Schema QUERY_HISTORY family of table functions. It covers up to seven days of query history within the caller's visibility.",
+        "The result limit applies before predicates outside the table function. Narrow the time range or raise RESULT_LIMIT when a filtered query appears to miss an expected row."
+      ]
+    },
+    {
+      "id": "query-history-account",
+      "topic": "Performance",
+      "title": "Longer-range query history and reporting lag",
+      "url": "https://docs.snowflake.com/en/sql-reference/account-usage/query_history",
+      "paragraphs": [
+        "The SNOWFLAKE.ACCOUNT_USAGE.QUERY_HISTORY view is useful for longer retrospective investigations, with up to 365 days of history. A recent statement can take up to 45 minutes to appear in the view."
+      ]
+    },
+    {
+      "id": "warehouse-spill",
+      "topic": "Performance",
+      "title": "Query memory pressure and bytes spilled",
+      "url": "https://docs.snowflake.com/en/user-guide/performance-query-warehouse-memory",
+      "paragraphs": [
+        "Examine BYTES_SPILLED_TO_LOCAL_STORAGE and BYTES_SPILLED_TO_REMOTE_STORAGE when investigating memory pressure. A large intermediate result can exceed warehouse memory and spill to local disk or, with more pressure, to remote storage.",
+        "Test smaller batches or a larger warehouse after identifying meaningful spill. If Query Acceleration is enabled, a small amount of remote spill alone is insufficient to diagnose a memory problem."
+      ]
+    },
+    {
+      "id": "warehouse-billing",
+      "topic": "Warehouses",
+      "title": "Compute billing minimum and auto-suspend",
+      "url": "https://docs.snowflake.com/en/user-guide/warehouses-considerations",
+      "paragraphs": [
+        "Warehouse compute is billed per second after a 60-second minimum when compute starts. Repeated suspension and resumption can therefore add minimum billed time.",
+        "Choose AUTO_SUSPEND using observed gaps between queries. A timeout shorter than common gaps can cause frequent restarts if AUTO_RESUME is enabled."
+      ]
+    }
+  ]
+}
