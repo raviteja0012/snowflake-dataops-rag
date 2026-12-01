@@ -1,0 +1,2 @@
+# Core dependency for the LangChain pipeline. A local chat model is optional.
+langchain-core==1.7.6
