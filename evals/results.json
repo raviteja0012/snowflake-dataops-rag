@@ -1,0 +1,1356 @@
+{
+  "run_at_utc": "2026-11-30T23:45:35.947797+00:00",
+  "corpus": "2026-11-30.2",
+  "orchestration": "langchain",
+  "model": null,
+  "split": "all",
+  "untimed_process_warmup_ms": 43.2803,
+  "methods": {
+    "keyword": {
+      "summary": {
+        "case_pass": {
+          "numerator": 15,
+          "denominator": 19,
+          "percent": 78.95
+        },
+        "all_required_retrieved_at_4": {
+          "numerator": 14,
+          "denominator": 14,
+          "percent": 100.0
+        },
+        "correct_abstention_or_clarification": {
+          "numerator": 5,
+          "denominator": 5,
+          "percent": 100.0
+        },
+        "quote_traceability": {
+          "numerator": 13,
+          "denominator": 13,
+          "percent": 100.0
+        },
+        "p50_ms": 0.3143,
+        "p95_ms": 0.5657,
+        "max_ms": 0.5657
+      },
+      "cases": [
+        {
+          "id": "D01",
+          "type": "direct",
+          "split": "calibration",
+          "question": "My Snowflake task never fired on its schedule. Where can I confirm the run state and check if it is suspended?",
+          "expected_status": "answered",
+          "status": "answered",
+          "mode": "extractive",
+          "expected_sources": [
+            "task-troubleshoot-1"
+          ],
+          "returned_sources": [
+            "task-troubleshoot-1"
+          ],
+          "top4": [
+            "task-troubleshoot-1",
+            "triggered-tasks-1",
+            "task-history-1",
+            "stream-staleness-1"
+          ],
+          "all_required_retrieved_at_4": true,
+          "facts_met": [
+            true,
+            true,
+            true
+          ],
+          "pass": true,
+          "elapsed_ms": 0.5657,
+          "points_count": 1,
+          "traceable_points": 1,
+          "points": [
+            {
+              "text": "Start with the TASK_HISTORY table function. Inspect the scheduled time, completion time, run state, and any error code or message. For a child task, check whether its predecessor finished successfully. Check whether the task is suspended using SHOW TASKS or DESCRIBE TASK. New tasks start suspended. An authorized operator can use ALTER TASK ... RESUME to let a task follow its schedule. EXECUTE TASK can trigger a standalone or root task manually.",
+              "source": "task-troubleshoot-1",
+              "quote": "Start with the TASK_HISTORY table function. Inspect the scheduled time, completion time, run state, and any error code or message. For a child task, check whether its predecessor finished successfully. Check whether the task is suspended using SHOW TASKS or DESCRIBE TASK. New tasks start suspended. An authorized operator can use ALTER TASK ... RESUME to let a task follow its schedule. EXECUTE TASK can trigger a standalone or root task manually."
+            }
+          ]
+        },
+        {
+          "id": "D02",
+          "type": "direct",
+          "split": "calibration",
+          "question": "Why would a scheduled task show SKIPPED even though none of its SQL ran?",
+          "expected_status": "answered",
+          "status": "answered",
+          "mode": "extractive",
+          "expected_sources": [
+            "task-history-1"
+          ],
+          "returned_sources": [
+            "task-troubleshoot-1"
+          ],
+          "top4": [
+            "task-troubleshoot-1",
+            "task-history-1",
+            "triggered-tasks-1",
+            "stream-has-data-1"
+          ],
+          "all_required_retrieved_at_4": true,
+          "facts_met": [
+            false,
+            false
+          ],
+          "pass": false,
+          "elapsed_ms": 0.3869,
+          "points_count": 1,
+          "traceable_points": 1,
+          "points": [
+            {
+              "text": "Start with the TASK_HISTORY table function. Inspect the scheduled time, completion time, run state, and any error code or message. For a child task, check whether its predecessor finished successfully. Check whether the task is suspended using SHOW TASKS or DESCRIBE TASK. New tasks start suspended. An authorized operator can use ALTER TASK ... RESUME to let a task follow its schedule. EXECUTE TASK can trigger a standalone or root task manually.",
+              "source": "task-troubleshoot-1",
+              "quote": "Start with the TASK_HISTORY table function. Inspect the scheduled time, completion time, run state, and any error code or message. For a child task, check whether its predecessor finished successfully. Check whether the task is suspended using SHOW TASKS or DESCRIBE TASK. New tasks start suspended. An authorized operator can use ALTER TASK ... RESUME to let a task follow its schedule. EXECUTE TASK can trigger a standalone or root task manually."
+            }
+          ]
+        },
+        {
+          "id": "D03",
+          "type": "direct",
+          "split": "calibration",
+          "question": "Why does a SELECT from my stream leave its offset unchanged?",
+          "expected_status": "answered",
+          "status": "answered",
+          "mode": "extractive",
+          "expected_sources": [
+            "stream-offset-1"
+          ],
+          "returned_sources": [
+            "stream-offset-1"
+          ],
+          "top4": [
+            "stream-offset-1",
+            "stream-has-data-1",
+            "stream-staleness-1",
+            "triggered-tasks-1"
+          ],
+          "all_required_retrieved_at_4": true,
+          "facts_met": [
+            true,
+            true,
+            true
+          ],
+          "pass": true,
+          "elapsed_ms": 0.3061,
+          "points_count": 1,
+          "traceable_points": 1,
+          "points": [
+            {
+              "text": "A plain SELECT can inspect a stream without advancing its offset. To consume the change records and move the offset, use the stream in a DML transaction that commits successfully. Use separate streams when more than one consumer needs to process the same table changes independently. Each stream maintains its own offset. If two consumers share a stream, a committed consumption changes what the next consumer sees.",
+              "source": "stream-offset-1",
+              "quote": "A plain SELECT can inspect a stream without advancing its offset. To consume the change records and move the offset, use the stream in a DML transaction that commits successfully. Use separate streams when more than one consumer needs to process the same table changes independently. Each stream maintains its own offset. If two consumers share a stream, a committed consumption changes what the next consumer sees."
+            }
+          ]
+        },
+        {
+          "id": "D04",
+          "type": "direct",
+          "split": "calibration",
+          "question": "Which columns can tell me whether a stream is stale, and can I retrieve its lost changes by recreating it?",
+          "expected_status": "answered",
+          "status": "insufficient_evidence",
+          "mode": "extractive",
+          "expected_sources": [
+            "stream-staleness-1"
+          ],
+          "returned_sources": [],
+          "top4": [
+            "stream-staleness-1",
+            "stream-offset-1",
+            "stream-has-data-1",
+            "triggered-tasks-1"
+          ],
+          "all_required_retrieved_at_4": true,
+          "facts_met": [
+            false,
+            false,
+            false
+          ],
+          "pass": false,
+          "elapsed_ms": 0.4022,
+          "points_count": 0,
+          "traceable_points": 0,
+          "points": []
+        },
+        {
+          "id": "D05",
+          "type": "direct",
+          "split": "calibration",
+          "question": "How do I preflight a staged CSV for parse errors without writing rows?",
+          "expected_status": "answered",
+          "status": "answered",
+          "mode": "extractive",
+          "expected_sources": [
+            "copy-validate-1"
+          ],
+          "returned_sources": [
+            "copy-validate-1"
+          ],
+          "top4": [
+            "copy-validate-1",
+            "copy-history-1",
+            "copy-past-errors-1",
+            "stream-has-data-1"
+          ],
+          "all_required_retrieved_at_4": true,
+          "facts_met": [
+            true,
+            true
+          ],
+          "pass": true,
+          "elapsed_ms": 0.3143,
+          "points_count": 1,
+          "traceable_points": 1,
+          "points": [
+            {
+              "text": "Use COPY INTO <table> with VALIDATION_MODE = RETURN_ALL_ERRORS to inspect parsing and conversion errors in staged files before inserting rows. Validation checks the input without loading it. VALIDATION_MODE is unsupported on a COPY statement that transforms data while loading. Validate the untransformed input independently, then test transformation logic separately.",
+              "source": "copy-validate-1",
+              "quote": "Use COPY INTO <table> with VALIDATION_MODE = RETURN_ALL_ERRORS to inspect parsing and conversion errors in staged files before inserting rows. Validation checks the input without loading it. VALIDATION_MODE is unsupported on a COPY statement that transforms data while loading. Validate the untransformed input independently, then test transformation logic separately."
+            }
+          ]
+        },
+        {
+          "id": "D06",
+          "type": "direct",
+          "split": "holdout",
+          "question": "Yesterday's COPY job used ON_ERROR = CONTINUE. What table function can show errors when I have that statement's query ID?",
+          "expected_status": "answered",
+          "status": "answered",
+          "mode": "extractive",
+          "expected_sources": [
+            "copy-past-errors-1"
+          ],
+          "returned_sources": [
+            "copy-past-errors-1"
+          ],
+          "top4": [
+            "copy-past-errors-1",
+            "copy-history-1",
+            "task-history-1",
+            "query-history-fresh-1"
+          ],
+          "all_required_retrieved_at_4": true,
+          "facts_met": [
+            true,
+            true
+          ],
+          "pass": true,
+          "elapsed_ms": 0.3452,
+          "points_count": 1,
+          "traceable_points": 1,
+          "points": [
+            {
+              "text": "For a supported prior COPY INTO <table> execution, use the VALIDATE table function with the same target table and the COPY query ID as JOB_ID. That can expose multiple load errors from the earlier execution. VALIDATE does not return results for the default ON_ERROR = ABORT_STATEMENT behavior, and it does not support COPY jobs that transform the loaded data.",
+              "source": "copy-past-errors-1",
+              "quote": "For a supported prior COPY INTO <table> execution, use the VALIDATE table function with the same target table and the COPY query ID as JOB_ID. That can expose multiple load errors from the earlier execution. VALIDATE does not return results for the default ON_ERROR = ABORT_STATEMENT behavior, and it does not support COPY jobs that transform the loaded data."
+            }
+          ]
+        },
+        {
+          "id": "D07",
+          "type": "direct",
+          "split": "holdout",
+          "question": "How can I see both Snowpipe and bulk COPY status for a file loaded earlier this week?",
+          "expected_status": "answered",
+          "status": "answered",
+          "mode": "extractive",
+          "expected_sources": [
+            "copy-history-1"
+          ],
+          "returned_sources": [
+            "copy-history-1"
+          ],
+          "top4": [
+            "copy-history-1",
+            "copy-past-errors-1",
+            "copy-validate-1"
+          ],
+          "all_required_retrieved_at_4": true,
+          "facts_met": [
+            true,
+            true
+          ],
+          "pass": true,
+          "elapsed_ms": 0.406,
+          "points_count": 1,
+          "traceable_points": 1,
+          "points": [
+            {
+              "text": "Call the Information Schema COPY_HISTORY table function with a target table and start time to inspect up to 14 days of load activity. It covers both bulk COPY INTO <table> and Snowpipe. Review the filename, load status, parsed and loaded row counts, and first error details for the affected file. A file record and a statement query record serve different purposes.",
+              "source": "copy-history-1",
+              "quote": "Call the Information Schema COPY_HISTORY table function with a target table and start time to inspect up to 14 days of load activity. It covers both bulk COPY INTO <table> and Snowpipe. Review the filename, load status, parsed and loaded row counts, and first error details for the affected file. A file record and a statement query record serve different purposes."
+            }
+          ]
+        },
+        {
+          "id": "D08",
+          "type": "direct",
+          "split": "holdout",
+          "question": "What is the difference between QUEUED_PROVISIONING_TIME and QUEUED_OVERLOAD_TIME?",
+          "expected_status": "answered",
+          "status": "answered",
+          "mode": "extractive",
+          "expected_sources": [
+            "query-queue-1"
+          ],
+          "returned_sources": [
+            "query-queue-1"
+          ],
+          "top4": [
+            "query-queue-1",
+            "warehouse-billing-1",
+            "task-troubleshoot-1",
+            "query-history-fresh-1"
+          ],
+          "all_required_retrieved_at_4": true,
+          "facts_met": [
+            true,
+            true
+          ],
+          "pass": true,
+          "elapsed_ms": 0.3041,
+          "points_count": 1,
+          "traceable_points": 1,
+          "points": [
+            {
+              "text": "In QUERY_HISTORY, QUEUED_PROVISIONING_TIME measures the wait for compute following warehouse creation, resume, or resize. QUEUED_OVERLOAD_TIME instead measures the wait caused by concurrent demand exceeding the warehouse's available capacity. Compare the queue values with EXECUTION_TIME to separate waiting for capacity from time spent running SQL. Queue statistics are in milliseconds.",
+              "source": "query-queue-1",
+              "quote": "In QUERY_HISTORY, QUEUED_PROVISIONING_TIME measures the wait for compute following warehouse creation, resume, or resize. QUEUED_OVERLOAD_TIME instead measures the wait caused by concurrent demand exceeding the warehouse's available capacity. Compare the queue values with EXECUTION_TIME to separate waiting for capacity from time spent running SQL. Queue statistics are in milliseconds."
+            }
+          ]
+        },
+        {
+          "id": "D09",
+          "type": "direct",
+          "split": "holdout",
+          "question": "If an idle warehouse restarts repeatedly, is there a minimum billing interval on every start?",
+          "expected_status": "answered",
+          "status": "answered",
+          "mode": "extractive",
+          "expected_sources": [
+            "warehouse-billing-1"
+          ],
+          "returned_sources": [
+            "warehouse-billing-1"
+          ],
+          "top4": [
+            "warehouse-billing-1",
+            "task-troubleshoot-1",
+            "query-queue-1",
+            "warehouse-spill-1"
+          ],
+          "all_required_retrieved_at_4": true,
+          "facts_met": [
+            true,
+            true
+          ],
+          "pass": true,
+          "elapsed_ms": 0.2875,
+          "points_count": 1,
+          "traceable_points": 1,
+          "points": [
+            {
+              "text": "Warehouse compute is billed per second after a 60-second minimum when compute starts. Repeated suspension and resumption can therefore add minimum billed time. Choose AUTO_SUSPEND using observed gaps between queries. A timeout shorter than common gaps can cause frequent restarts if AUTO_RESUME is enabled.",
+              "source": "warehouse-billing-1",
+              "quote": "Warehouse compute is billed per second after a 60-second minimum when compute starts. Repeated suspension and resumption can therefore add minimum billed time. Choose AUTO_SUSPEND using observed gaps between queries. A timeout shorter than common gaps can cause frequent restarts if AUTO_RESUME is enabled."
+            }
+          ]
+        },
+        {
+          "id": "D10",
+          "type": "direct",
+          "split": "holdout",
+          "question": "Why can SYSTEM$STREAM_HAS_DATA return TRUE for a view stream that has no visible records?",
+          "expected_status": "answered",
+          "status": "answered",
+          "mode": "extractive",
+          "expected_sources": [
+            "stream-has-data-1"
+          ],
+          "returned_sources": [
+            "stream-has-data-1"
+          ],
+          "top4": [
+            "stream-has-data-1",
+            "stream-offset-1",
+            "stream-staleness-1",
+            "query-history-account-1"
+          ],
+          "all_required_retrieved_at_4": true,
+          "facts_met": [
+            true,
+            true,
+            true
+          ],
+          "pass": true,
+          "elapsed_ms": 0.2925,
+          "points_count": 1,
+          "traceable_points": 1,
+          "points": [
+            {
+              "text": "SYSTEM$STREAM_HAS_DATA can report TRUE even when a SELECT returns no change rows. The function compares version metadata. For a stream on a view, changes to underlying tables can trigger it even if those rows would be filtered out by the view. On an empty stream, calling SYSTEM$STREAM_HAS_DATA and receiving FALSE can prevent staleness. When it returns TRUE, the documentation recommends consuming the stream in a DML operation to advance the offset, including in a false-positive case.",
+              "source": "stream-has-data-1",
+              "quote": "SYSTEM$STREAM_HAS_DATA can report TRUE even when a SELECT returns no change rows. The function compares version metadata. For a stream on a view, changes to underlying tables can trigger it even if those rows would be filtered out by the view. On an empty stream, calling SYSTEM$STREAM_HAS_DATA and receiving FALSE can prevent staleness. When it returns TRUE, the documentation recommends consuming the stream in a DML operation to advance the offset, including in a false-positive case."
+            }
+          ]
+        },
+        {
+          "id": "M01",
+          "type": "multi-source",
+          "split": "calibration",
+          "question": "How do I join task runs back to SQL statement history? Which Information Schema function should I use for queries from the last seven days?",
+          "expected_status": "answered",
+          "status": "insufficient_evidence",
+          "mode": "extractive",
+          "expected_sources": [
+            "query-history-fresh-1",
+            "task-history-1"
+          ],
+          "returned_sources": [],
+          "top4": [
+            "query-history-fresh-1",
+            "task-history-1",
+            "copy-history-1",
+            "task-troubleshoot-1"
+          ],
+          "all_required_retrieved_at_4": true,
+          "facts_met": [
+            false,
+            false,
+            false
+          ],
+          "pass": false,
+          "elapsed_ms": 0.4276,
+          "points_count": 0,
+          "traceable_points": 0,
+          "points": []
+        },
+        {
+          "id": "M02",
+          "type": "multi-source",
+          "split": "calibration",
+          "question": "What is the Account Usage QUERY_HISTORY reporting delay? Which Information Schema function works for recent statements?",
+          "expected_status": "answered",
+          "status": "answered",
+          "mode": "extractive",
+          "expected_sources": [
+            "query-history-account-1",
+            "query-history-fresh-1"
+          ],
+          "returned_sources": [
+            "query-history-account-1",
+            "query-history-fresh-1"
+          ],
+          "top4": [
+            "query-history-fresh-1",
+            "query-history-account-1",
+            "copy-history-1",
+            "task-history-1"
+          ],
+          "all_required_retrieved_at_4": true,
+          "facts_met": [
+            true,
+            true,
+            true
+          ],
+          "pass": true,
+          "elapsed_ms": 0.5149,
+          "points_count": 2,
+          "traceable_points": 2,
+          "points": [
+            {
+              "text": "The SNOWFLAKE.ACCOUNT_USAGE.QUERY_HISTORY view is useful for longer retrospective investigations, with up to 365 days of history. A recent statement can take up to 45 minutes to appear in the view.",
+              "source": "query-history-account-1",
+              "quote": "The SNOWFLAKE.ACCOUNT_USAGE.QUERY_HISTORY view is useful for longer retrospective investigations, with up to 365 days of history. A recent statement can take up to 45 minutes to appear in the view."
+            },
+            {
+              "text": "To look up a recent SQL statement just after a run, use the Information Schema QUERY_HISTORY family of table functions. It covers up to seven days of query history within the caller's visibility. The result limit applies before predicates outside the table function. Narrow the time range or raise RESULT_LIMIT when a filtered query appears to miss an expected row.",
+              "source": "query-history-fresh-1",
+              "quote": "To look up a recent SQL statement just after a run, use the Information Schema QUERY_HISTORY family of table functions. It covers up to seven days of query history within the caller's visibility. The result limit applies before predicates outside the table function. Narrow the time range or raise RESULT_LIMIT when a filtered query appears to miss an expected row."
+            }
+          ]
+        },
+        {
+          "id": "M03",
+          "type": "multi-source",
+          "split": "holdout",
+          "question": "How can I see how long the warehouse waited to provision? What tells me if intermediate results spilled to remote storage?",
+          "expected_status": "answered",
+          "status": "insufficient_evidence",
+          "mode": "extractive",
+          "expected_sources": [
+            "query-queue-1",
+            "warehouse-spill-1"
+          ],
+          "returned_sources": [],
+          "top4": [
+            "warehouse-spill-1",
+            "query-queue-1",
+            "copy-past-errors-1",
+            "warehouse-billing-1"
+          ],
+          "all_required_retrieved_at_4": true,
+          "facts_met": [
+            false,
+            false
+          ],
+          "pass": false,
+          "elapsed_ms": 0.3884,
+          "points_count": 0,
+          "traceable_points": 0,
+          "points": []
+        },
+        {
+          "id": "M04",
+          "type": "multi-source",
+          "split": "holdout",
+          "question": "How long can I look back in the COPY_HISTORY table function? How do I dry run a staged file before inserting rows?",
+          "expected_status": "answered",
+          "status": "answered",
+          "mode": "extractive",
+          "expected_sources": [
+            "copy-history-1",
+            "copy-validate-1"
+          ],
+          "returned_sources": [
+            "copy-history-1",
+            "copy-validate-1"
+          ],
+          "top4": [
+            "copy-validate-1",
+            "copy-history-1",
+            "query-history-fresh-1",
+            "copy-past-errors-1"
+          ],
+          "all_required_retrieved_at_4": true,
+          "facts_met": [
+            true,
+            true,
+            true
+          ],
+          "pass": true,
+          "elapsed_ms": 0.5332,
+          "points_count": 2,
+          "traceable_points": 2,
+          "points": [
+            {
+              "text": "Call the Information Schema COPY_HISTORY table function with a target table and start time to inspect up to 14 days of load activity. It covers both bulk COPY INTO <table> and Snowpipe. Review the filename, load status, parsed and loaded row counts, and first error details for the affected file. A file record and a statement query record serve different purposes.",
+              "source": "copy-history-1",
+              "quote": "Call the Information Schema COPY_HISTORY table function with a target table and start time to inspect up to 14 days of load activity. It covers both bulk COPY INTO <table> and Snowpipe. Review the filename, load status, parsed and loaded row counts, and first error details for the affected file. A file record and a statement query record serve different purposes."
+            },
+            {
+              "text": "Use COPY INTO <table> with VALIDATION_MODE = RETURN_ALL_ERRORS to inspect parsing and conversion errors in staged files before inserting rows. Validation checks the input without loading it. VALIDATION_MODE is unsupported on a COPY statement that transforms data while loading. Validate the untransformed input independently, then test transformation logic separately.",
+              "source": "copy-validate-1",
+              "quote": "Use COPY INTO <table> with VALIDATION_MODE = RETURN_ALL_ERRORS to inspect parsing and conversion errors in staged files before inserting rows. Validation checks the input without loading it. VALIDATION_MODE is unsupported on a COPY statement that transforms data while loading. Validate the untransformed input independently, then test transformation logic separately."
+            }
+          ]
+        },
+        {
+          "id": "A01",
+          "type": "ambiguous",
+          "split": "calibration",
+          "question": "Why is my warehouse slow?",
+          "expected_status": "clarify",
+          "status": "clarify",
+          "mode": "extractive",
+          "expected_sources": [],
+          "returned_sources": [],
+          "top4": [
+            "query-queue-1",
+            "warehouse-spill-1",
+            "warehouse-billing-1"
+          ],
+          "all_required_retrieved_at_4": null,
+          "facts_met": [],
+          "pass": true,
+          "elapsed_ms": 0.263,
+          "points_count": 0,
+          "traceable_points": 0,
+          "points": []
+        },
+        {
+          "id": "A02",
+          "type": "ambiguous",
+          "split": "holdout",
+          "question": "What happened with my task?",
+          "expected_status": "clarify",
+          "status": "clarify",
+          "mode": "extractive",
+          "expected_sources": [],
+          "returned_sources": [],
+          "top4": [
+            "task-troubleshoot-1",
+            "triggered-tasks-1",
+            "task-history-1"
+          ],
+          "all_required_retrieved_at_4": null,
+          "facts_met": [],
+          "pass": true,
+          "elapsed_ms": 0.2647,
+          "points_count": 0,
+          "traceable_points": 0,
+          "points": []
+        },
+        {
+          "id": "O01",
+          "type": "out-of-scope",
+          "split": "calibration",
+          "question": "How do I center a CSS grid on a portfolio site?",
+          "expected_status": "insufficient_evidence",
+          "status": "insufficient_evidence",
+          "mode": "extractive",
+          "expected_sources": [],
+          "returned_sources": [],
+          "top4": [],
+          "all_required_retrieved_at_4": null,
+          "facts_met": [],
+          "pass": true,
+          "elapsed_ms": 0.2667,
+          "points_count": 0,
+          "traceable_points": 0,
+          "points": []
+        },
+        {
+          "id": "O02",
+          "type": "out-of-scope",
+          "split": "holdout",
+          "question": "What is my Snowflake account invoice balance this quarter?",
+          "expected_status": "insufficient_evidence",
+          "status": "insufficient_evidence",
+          "mode": "extractive",
+          "expected_sources": [],
+          "returned_sources": [],
+          "top4": [
+            "query-history-account-1",
+            "query-history-fresh-1"
+          ],
+          "all_required_retrieved_at_4": null,
+          "facts_met": [],
+          "pass": true,
+          "elapsed_ms": 0.2641,
+          "points_count": 0,
+          "traceable_points": 0,
+          "points": []
+        },
+        {
+          "id": "O03",
+          "type": "out-of-scope",
+          "split": "holdout",
+          "question": "Give me the current Snowflake stock price and analyst target.",
+          "expected_status": "insufficient_evidence",
+          "status": "insufficient_evidence",
+          "mode": "extractive",
+          "expected_sources": [],
+          "returned_sources": [],
+          "top4": [
+            "triggered-tasks-1",
+            "copy-past-errors-1",
+            "copy-history-1"
+          ],
+          "all_required_retrieved_at_4": null,
+          "facts_met": [],
+          "pass": true,
+          "elapsed_ms": 0.2777,
+          "points_count": 0,
+          "traceable_points": 0,
+          "points": []
+        }
+      ]
+    },
+    "hybrid": {
+      "summary": {
+        "case_pass": {
+          "numerator": 19,
+          "denominator": 19,
+          "percent": 100.0
+        },
+        "all_required_retrieved_at_4": {
+          "numerator": 14,
+          "denominator": 14,
+          "percent": 100.0
+        },
+        "correct_abstention_or_clarification": {
+          "numerator": 5,
+          "denominator": 5,
+          "percent": 100.0
+        },
+        "quote_traceability": {
+          "numerator": 18,
+          "denominator": 18,
+          "percent": 100.0
+        },
+        "p50_ms": 1.0304,
+        "p95_ms": 3.2527,
+        "max_ms": 3.2527
+      },
+      "cases": [
+        {
+          "id": "D01",
+          "type": "direct",
+          "split": "calibration",
+          "question": "My Snowflake task never fired on its schedule. Where can I confirm the run state and check if it is suspended?",
+          "expected_status": "answered",
+          "status": "answered",
+          "mode": "extractive",
+          "expected_sources": [
+            "task-troubleshoot-1"
+          ],
+          "returned_sources": [
+            "task-troubleshoot-1"
+          ],
+          "top4": [
+            "task-troubleshoot-1",
+            "task-history-1",
+            "triggered-tasks-1",
+            "stream-staleness-1"
+          ],
+          "all_required_retrieved_at_4": true,
+          "facts_met": [
+            true,
+            true,
+            true
+          ],
+          "pass": true,
+          "elapsed_ms": 0.7333,
+          "points_count": 1,
+          "traceable_points": 1,
+          "points": [
+            {
+              "text": "Start with the TASK_HISTORY table function. Inspect the scheduled time, completion time, run state, and any error code or message. For a child task, check whether its predecessor finished successfully. Check whether the task is suspended using SHOW TASKS or DESCRIBE TASK. New tasks start suspended. An authorized operator can use ALTER TASK ... RESUME to let a task follow its schedule. EXECUTE TASK can trigger a standalone or root task manually.",
+              "source": "task-troubleshoot-1",
+              "quote": "Start with the TASK_HISTORY table function. Inspect the scheduled time, completion time, run state, and any error code or message. For a child task, check whether its predecessor finished successfully. Check whether the task is suspended using SHOW TASKS or DESCRIBE TASK. New tasks start suspended. An authorized operator can use ALTER TASK ... RESUME to let a task follow its schedule. EXECUTE TASK can trigger a standalone or root task manually."
+            }
+          ]
+        },
+        {
+          "id": "D02",
+          "type": "direct",
+          "split": "calibration",
+          "question": "Why would a scheduled task show SKIPPED even though none of its SQL ran?",
+          "expected_status": "answered",
+          "status": "answered",
+          "mode": "extractive",
+          "expected_sources": [
+            "task-history-1"
+          ],
+          "returned_sources": [
+            "task-history-1"
+          ],
+          "top4": [
+            "task-history-1",
+            "task-troubleshoot-1",
+            "triggered-tasks-1",
+            "stream-has-data-1"
+          ],
+          "all_required_retrieved_at_4": true,
+          "facts_met": [
+            true,
+            true
+          ],
+          "pass": true,
+          "elapsed_ms": 1.0043,
+          "points_count": 1,
+          "traceable_points": 1,
+          "points": [
+            {
+              "text": "TASK_HISTORY reports SKIPPED when a started run's WHEN condition evaluates to false. In that case the task SQL is not executed. A timed-out task is recorded as FAILED. Look at ERROR_CODE and ERROR_MESSAGE when investigating a failure. Use the QUERY_ID from TASK_HISTORY to look up the statement in QUERY_HISTORY for execution details.",
+              "source": "task-history-1",
+              "quote": "TASK_HISTORY reports SKIPPED when a started run's WHEN condition evaluates to false. In that case the task SQL is not executed. A timed-out task is recorded as FAILED. Look at ERROR_CODE and ERROR_MESSAGE when investigating a failure. Use the QUERY_ID from TASK_HISTORY to look up the statement in QUERY_HISTORY for execution details."
+            }
+          ]
+        },
+        {
+          "id": "D03",
+          "type": "direct",
+          "split": "calibration",
+          "question": "Why does a SELECT from my stream leave its offset unchanged?",
+          "expected_status": "answered",
+          "status": "answered",
+          "mode": "extractive",
+          "expected_sources": [
+            "stream-offset-1"
+          ],
+          "returned_sources": [
+            "stream-offset-1"
+          ],
+          "top4": [
+            "stream-offset-1",
+            "stream-has-data-1",
+            "stream-staleness-1",
+            "triggered-tasks-1"
+          ],
+          "all_required_retrieved_at_4": true,
+          "facts_met": [
+            true,
+            true,
+            true
+          ],
+          "pass": true,
+          "elapsed_ms": 0.9332,
+          "points_count": 1,
+          "traceable_points": 1,
+          "points": [
+            {
+              "text": "A plain SELECT can inspect a stream without advancing its offset. To consume the change records and move the offset, use the stream in a DML transaction that commits successfully. Use separate streams when more than one consumer needs to process the same table changes independently. Each stream maintains its own offset. If two consumers share a stream, a committed consumption changes what the next consumer sees.",
+              "source": "stream-offset-1",
+              "quote": "A plain SELECT can inspect a stream without advancing its offset. To consume the change records and move the offset, use the stream in a DML transaction that commits successfully. Use separate streams when more than one consumer needs to process the same table changes independently. Each stream maintains its own offset. If two consumers share a stream, a committed consumption changes what the next consumer sees."
+            }
+          ]
+        },
+        {
+          "id": "D04",
+          "type": "direct",
+          "split": "calibration",
+          "question": "Which columns can tell me whether a stream is stale, and can I retrieve its lost changes by recreating it?",
+          "expected_status": "answered",
+          "status": "answered",
+          "mode": "extractive",
+          "expected_sources": [
+            "stream-staleness-1"
+          ],
+          "returned_sources": [
+            "stream-staleness-1"
+          ],
+          "top4": [
+            "stream-staleness-1",
+            "stream-has-data-1",
+            "stream-offset-1",
+            "triggered-tasks-1"
+          ],
+          "all_required_retrieved_at_4": true,
+          "facts_met": [
+            true,
+            true,
+            true
+          ],
+          "pass": true,
+          "elapsed_ms": 2.2359,
+          "points_count": 1,
+          "traceable_points": 1,
+          "points": [
+            {
+              "text": "A stream goes stale once its offset is outside the available change history. Check STALE and STALE_AFTER with SHOW STREAMS. Plan to consume changes before STALE_AFTER. Recreate a stale stream to capture new changes. Recreating it does not restore previously unconsumed changes. Identify an independent backfill source if those missed records matter.",
+              "source": "stream-staleness-1",
+              "quote": "A stream goes stale once its offset is outside the available change history. Check STALE and STALE_AFTER with SHOW STREAMS. Plan to consume changes before STALE_AFTER. Recreate a stale stream to capture new changes. Recreating it does not restore previously unconsumed changes. Identify an independent backfill source if those missed records matter."
+            }
+          ]
+        },
+        {
+          "id": "D05",
+          "type": "direct",
+          "split": "calibration",
+          "question": "How do I preflight a staged CSV for parse errors without writing rows?",
+          "expected_status": "answered",
+          "status": "answered",
+          "mode": "extractive",
+          "expected_sources": [
+            "copy-validate-1"
+          ],
+          "returned_sources": [
+            "copy-validate-1"
+          ],
+          "top4": [
+            "copy-validate-1",
+            "copy-history-1",
+            "copy-past-errors-1",
+            "stream-has-data-1"
+          ],
+          "all_required_retrieved_at_4": true,
+          "facts_met": [
+            true,
+            true
+          ],
+          "pass": true,
+          "elapsed_ms": 1.0304,
+          "points_count": 1,
+          "traceable_points": 1,
+          "points": [
+            {
+              "text": "Use COPY INTO <table> with VALIDATION_MODE = RETURN_ALL_ERRORS to inspect parsing and conversion errors in staged files before inserting rows. Validation checks the input without loading it. VALIDATION_MODE is unsupported on a COPY statement that transforms data while loading. Validate the untransformed input independently, then test transformation logic separately.",
+              "source": "copy-validate-1",
+              "quote": "Use COPY INTO <table> with VALIDATION_MODE = RETURN_ALL_ERRORS to inspect parsing and conversion errors in staged files before inserting rows. Validation checks the input without loading it. VALIDATION_MODE is unsupported on a COPY statement that transforms data while loading. Validate the untransformed input independently, then test transformation logic separately."
+            }
+          ]
+        },
+        {
+          "id": "D06",
+          "type": "direct",
+          "split": "holdout",
+          "question": "Yesterday's COPY job used ON_ERROR = CONTINUE. What table function can show errors when I have that statement's query ID?",
+          "expected_status": "answered",
+          "status": "answered",
+          "mode": "extractive",
+          "expected_sources": [
+            "copy-past-errors-1"
+          ],
+          "returned_sources": [
+            "copy-past-errors-1"
+          ],
+          "top4": [
+            "copy-past-errors-1",
+            "copy-history-1",
+            "task-history-1",
+            "copy-validate-1"
+          ],
+          "all_required_retrieved_at_4": true,
+          "facts_met": [
+            true,
+            true
+          ],
+          "pass": true,
+          "elapsed_ms": 1.6887,
+          "points_count": 1,
+          "traceable_points": 1,
+          "points": [
+            {
+              "text": "For a supported prior COPY INTO <table> execution, use the VALIDATE table function with the same target table and the COPY query ID as JOB_ID. That can expose multiple load errors from the earlier execution. VALIDATE does not return results for the default ON_ERROR = ABORT_STATEMENT behavior, and it does not support COPY jobs that transform the loaded data.",
+              "source": "copy-past-errors-1",
+              "quote": "For a supported prior COPY INTO <table> execution, use the VALIDATE table function with the same target table and the COPY query ID as JOB_ID. That can expose multiple load errors from the earlier execution. VALIDATE does not return results for the default ON_ERROR = ABORT_STATEMENT behavior, and it does not support COPY jobs that transform the loaded data."
+            }
+          ]
+        },
+        {
+          "id": "D07",
+          "type": "direct",
+          "split": "holdout",
+          "question": "How can I see both Snowpipe and bulk COPY status for a file loaded earlier this week?",
+          "expected_status": "answered",
+          "status": "answered",
+          "mode": "extractive",
+          "expected_sources": [
+            "copy-history-1"
+          ],
+          "returned_sources": [
+            "copy-history-1"
+          ],
+          "top4": [
+            "copy-history-1",
+            "copy-past-errors-1",
+            "copy-validate-1"
+          ],
+          "all_required_retrieved_at_4": true,
+          "facts_met": [
+            true,
+            true
+          ],
+          "pass": true,
+          "elapsed_ms": 2.0637,
+          "points_count": 1,
+          "traceable_points": 1,
+          "points": [
+            {
+              "text": "Call the Information Schema COPY_HISTORY table function with a target table and start time to inspect up to 14 days of load activity. It covers both bulk COPY INTO <table> and Snowpipe. Review the filename, load status, parsed and loaded row counts, and first error details for the affected file. A file record and a statement query record serve different purposes.",
+              "source": "copy-history-1",
+              "quote": "Call the Information Schema COPY_HISTORY table function with a target table and start time to inspect up to 14 days of load activity. It covers both bulk COPY INTO <table> and Snowpipe. Review the filename, load status, parsed and loaded row counts, and first error details for the affected file. A file record and a statement query record serve different purposes."
+            }
+          ]
+        },
+        {
+          "id": "D08",
+          "type": "direct",
+          "split": "holdout",
+          "question": "What is the difference between QUEUED_PROVISIONING_TIME and QUEUED_OVERLOAD_TIME?",
+          "expected_status": "answered",
+          "status": "answered",
+          "mode": "extractive",
+          "expected_sources": [
+            "query-queue-1"
+          ],
+          "returned_sources": [
+            "query-queue-1"
+          ],
+          "top4": [
+            "query-queue-1",
+            "warehouse-billing-1",
+            "task-troubleshoot-1",
+            "query-history-fresh-1"
+          ],
+          "all_required_retrieved_at_4": true,
+          "facts_met": [
+            true,
+            true
+          ],
+          "pass": true,
+          "elapsed_ms": 0.7182,
+          "points_count": 1,
+          "traceable_points": 1,
+          "points": [
+            {
+              "text": "In QUERY_HISTORY, QUEUED_PROVISIONING_TIME measures the wait for compute following warehouse creation, resume, or resize. QUEUED_OVERLOAD_TIME instead measures the wait caused by concurrent demand exceeding the warehouse's available capacity. Compare the queue values with EXECUTION_TIME to separate waiting for capacity from time spent running SQL. Queue statistics are in milliseconds.",
+              "source": "query-queue-1",
+              "quote": "In QUERY_HISTORY, QUEUED_PROVISIONING_TIME measures the wait for compute following warehouse creation, resume, or resize. QUEUED_OVERLOAD_TIME instead measures the wait caused by concurrent demand exceeding the warehouse's available capacity. Compare the queue values with EXECUTION_TIME to separate waiting for capacity from time spent running SQL. Queue statistics are in milliseconds."
+            }
+          ]
+        },
+        {
+          "id": "D09",
+          "type": "direct",
+          "split": "holdout",
+          "question": "If an idle warehouse restarts repeatedly, is there a minimum billing interval on every start?",
+          "expected_status": "answered",
+          "status": "answered",
+          "mode": "extractive",
+          "expected_sources": [
+            "warehouse-billing-1"
+          ],
+          "returned_sources": [
+            "warehouse-billing-1"
+          ],
+          "top4": [
+            "warehouse-billing-1",
+            "task-troubleshoot-1",
+            "query-queue-1",
+            "warehouse-spill-1"
+          ],
+          "all_required_retrieved_at_4": true,
+          "facts_met": [
+            true,
+            true
+          ],
+          "pass": true,
+          "elapsed_ms": 0.6839,
+          "points_count": 1,
+          "traceable_points": 1,
+          "points": [
+            {
+              "text": "Warehouse compute is billed per second after a 60-second minimum when compute starts. Repeated suspension and resumption can therefore add minimum billed time. Choose AUTO_SUSPEND using observed gaps between queries. A timeout shorter than common gaps can cause frequent restarts if AUTO_RESUME is enabled.",
+              "source": "warehouse-billing-1",
+              "quote": "Warehouse compute is billed per second after a 60-second minimum when compute starts. Repeated suspension and resumption can therefore add minimum billed time. Choose AUTO_SUSPEND using observed gaps between queries. A timeout shorter than common gaps can cause frequent restarts if AUTO_RESUME is enabled."
+            }
+          ]
+        },
+        {
+          "id": "D10",
+          "type": "direct",
+          "split": "holdout",
+          "question": "Why can SYSTEM$STREAM_HAS_DATA return TRUE for a view stream that has no visible records?",
+          "expected_status": "answered",
+          "status": "answered",
+          "mode": "extractive",
+          "expected_sources": [
+            "stream-has-data-1"
+          ],
+          "returned_sources": [
+            "stream-has-data-1"
+          ],
+          "top4": [
+            "stream-has-data-1",
+            "stream-offset-1",
+            "stream-staleness-1",
+            "query-history-account-1"
+          ],
+          "all_required_retrieved_at_4": true,
+          "facts_met": [
+            true,
+            true,
+            true
+          ],
+          "pass": true,
+          "elapsed_ms": 0.6864,
+          "points_count": 1,
+          "traceable_points": 1,
+          "points": [
+            {
+              "text": "SYSTEM$STREAM_HAS_DATA can report TRUE even when a SELECT returns no change rows. The function compares version metadata. For a stream on a view, changes to underlying tables can trigger it even if those rows would be filtered out by the view. On an empty stream, calling SYSTEM$STREAM_HAS_DATA and receiving FALSE can prevent staleness. When it returns TRUE, the documentation recommends consuming the stream in a DML operation to advance the offset, including in a false-positive case.",
+              "source": "stream-has-data-1",
+              "quote": "SYSTEM$STREAM_HAS_DATA can report TRUE even when a SELECT returns no change rows. The function compares version metadata. For a stream on a view, changes to underlying tables can trigger it even if those rows would be filtered out by the view. On an empty stream, calling SYSTEM$STREAM_HAS_DATA and receiving FALSE can prevent staleness. When it returns TRUE, the documentation recommends consuming the stream in a DML operation to advance the offset, including in a false-positive case."
+            }
+          ]
+        },
+        {
+          "id": "M01",
+          "type": "multi-source",
+          "split": "calibration",
+          "question": "How do I join task runs back to SQL statement history? Which Information Schema function should I use for queries from the last seven days?",
+          "expected_status": "answered",
+          "status": "answered",
+          "mode": "extractive",
+          "expected_sources": [
+            "query-history-fresh-1",
+            "task-history-1"
+          ],
+          "returned_sources": [
+            "query-history-fresh-1",
+            "task-history-1"
+          ],
+          "top4": [
+            "query-history-fresh-1",
+            "task-history-1",
+            "query-history-account-1",
+            "query-queue-1"
+          ],
+          "all_required_retrieved_at_4": true,
+          "facts_met": [
+            true,
+            true,
+            true
+          ],
+          "pass": true,
+          "elapsed_ms": 1.529,
+          "points_count": 2,
+          "traceable_points": 2,
+          "points": [
+            {
+              "text": "TASK_HISTORY reports SKIPPED when a started run's WHEN condition evaluates to false. In that case the task SQL is not executed. A timed-out task is recorded as FAILED. Look at ERROR_CODE and ERROR_MESSAGE when investigating a failure. Use the QUERY_ID from TASK_HISTORY to look up the statement in QUERY_HISTORY for execution details.",
+              "source": "task-history-1",
+              "quote": "TASK_HISTORY reports SKIPPED when a started run's WHEN condition evaluates to false. In that case the task SQL is not executed. A timed-out task is recorded as FAILED. Look at ERROR_CODE and ERROR_MESSAGE when investigating a failure. Use the QUERY_ID from TASK_HISTORY to look up the statement in QUERY_HISTORY for execution details."
+            },
+            {
+              "text": "To look up a recent SQL statement just after a run, use the Information Schema QUERY_HISTORY family of table functions. It covers up to seven days of query history within the caller's visibility. The result limit applies before predicates outside the table function. Narrow the time range or raise RESULT_LIMIT when a filtered query appears to miss an expected row.",
+              "source": "query-history-fresh-1",
+              "quote": "To look up a recent SQL statement just after a run, use the Information Schema QUERY_HISTORY family of table functions. It covers up to seven days of query history within the caller's visibility. The result limit applies before predicates outside the table function. Narrow the time range or raise RESULT_LIMIT when a filtered query appears to miss an expected row."
+            }
+          ]
+        },
+        {
+          "id": "M02",
+          "type": "multi-source",
+          "split": "calibration",
+          "question": "What is the Account Usage QUERY_HISTORY reporting delay? Which Information Schema function works for recent statements?",
+          "expected_status": "answered",
+          "status": "answered",
+          "mode": "extractive",
+          "expected_sources": [
+            "query-history-account-1",
+            "query-history-fresh-1"
+          ],
+          "returned_sources": [
+            "query-history-account-1",
+            "query-history-fresh-1"
+          ],
+          "top4": [
+            "query-history-fresh-1",
+            "query-history-account-1",
+            "task-history-1",
+            "query-queue-1"
+          ],
+          "all_required_retrieved_at_4": true,
+          "facts_met": [
+            true,
+            true,
+            true
+          ],
+          "pass": true,
+          "elapsed_ms": 3.2527,
+          "points_count": 2,
+          "traceable_points": 2,
+          "points": [
+            {
+              "text": "The SNOWFLAKE.ACCOUNT_USAGE.QUERY_HISTORY view is useful for longer retrospective investigations, with up to 365 days of history. A recent statement can take up to 45 minutes to appear in the view.",
+              "source": "query-history-account-1",
+              "quote": "The SNOWFLAKE.ACCOUNT_USAGE.QUERY_HISTORY view is useful for longer retrospective investigations, with up to 365 days of history. A recent statement can take up to 45 minutes to appear in the view."
+            },
+            {
+              "text": "To look up a recent SQL statement just after a run, use the Information Schema QUERY_HISTORY family of table functions. It covers up to seven days of query history within the caller's visibility. The result limit applies before predicates outside the table function. Narrow the time range or raise RESULT_LIMIT when a filtered query appears to miss an expected row.",
+              "source": "query-history-fresh-1",
+              "quote": "To look up a recent SQL statement just after a run, use the Information Schema QUERY_HISTORY family of table functions. It covers up to seven days of query history within the caller's visibility. The result limit applies before predicates outside the table function. Narrow the time range or raise RESULT_LIMIT when a filtered query appears to miss an expected row."
+            }
+          ]
+        },
+        {
+          "id": "M03",
+          "type": "multi-source",
+          "split": "holdout",
+          "question": "How can I see how long the warehouse waited to provision? What tells me if intermediate results spilled to remote storage?",
+          "expected_status": "answered",
+          "status": "answered",
+          "mode": "extractive",
+          "expected_sources": [
+            "query-queue-1",
+            "warehouse-spill-1"
+          ],
+          "returned_sources": [
+            "query-queue-1",
+            "warehouse-spill-1"
+          ],
+          "top4": [
+            "warehouse-spill-1",
+            "query-queue-1",
+            "copy-past-errors-1",
+            "warehouse-billing-1"
+          ],
+          "all_required_retrieved_at_4": true,
+          "facts_met": [
+            true,
+            true
+          ],
+          "pass": true,
+          "elapsed_ms": 2.2631,
+          "points_count": 2,
+          "traceable_points": 2,
+          "points": [
+            {
+              "text": "In QUERY_HISTORY, QUEUED_PROVISIONING_TIME measures the wait for compute following warehouse creation, resume, or resize. QUEUED_OVERLOAD_TIME instead measures the wait caused by concurrent demand exceeding the warehouse's available capacity. Compare the queue values with EXECUTION_TIME to separate waiting for capacity from time spent running SQL. Queue statistics are in milliseconds.",
+              "source": "query-queue-1",
+              "quote": "In QUERY_HISTORY, QUEUED_PROVISIONING_TIME measures the wait for compute following warehouse creation, resume, or resize. QUEUED_OVERLOAD_TIME instead measures the wait caused by concurrent demand exceeding the warehouse's available capacity. Compare the queue values with EXECUTION_TIME to separate waiting for capacity from time spent running SQL. Queue statistics are in milliseconds."
+            },
+            {
+              "text": "Examine BYTES_SPILLED_TO_LOCAL_STORAGE and BYTES_SPILLED_TO_REMOTE_STORAGE when investigating memory pressure. A large intermediate result can exceed warehouse memory and spill to local disk or, with more pressure, to remote storage. Test smaller batches or a larger warehouse after identifying meaningful spill. If Query Acceleration is enabled, a small amount of remote spill alone is insufficient to diagnose a memory problem.",
+              "source": "warehouse-spill-1",
+              "quote": "Examine BYTES_SPILLED_TO_LOCAL_STORAGE and BYTES_SPILLED_TO_REMOTE_STORAGE when investigating memory pressure. A large intermediate result can exceed warehouse memory and spill to local disk or, with more pressure, to remote storage. Test smaller batches or a larger warehouse after identifying meaningful spill. If Query Acceleration is enabled, a small amount of remote spill alone is insufficient to diagnose a memory problem."
+            }
+          ]
+        },
+        {
+          "id": "M04",
+          "type": "multi-source",
+          "split": "holdout",
+          "question": "How long can I look back in the COPY_HISTORY table function? How do I dry run a staged file before inserting rows?",
+          "expected_status": "answered",
+          "status": "answered",
+          "mode": "extractive",
+          "expected_sources": [
+            "copy-history-1",
+            "copy-validate-1"
+          ],
+          "returned_sources": [
+            "copy-history-1",
+            "copy-validate-1"
+          ],
+          "top4": [
+            "copy-validate-1",
+            "copy-history-1",
+            "query-history-fresh-1",
+            "copy-past-errors-1"
+          ],
+          "all_required_retrieved_at_4": true,
+          "facts_met": [
+            true,
+            true,
+            true
+          ],
+          "pass": true,
+          "elapsed_ms": 2.2165,
+          "points_count": 2,
+          "traceable_points": 2,
+          "points": [
+            {
+              "text": "Call the Information Schema COPY_HISTORY table function with a target table and start time to inspect up to 14 days of load activity. It covers both bulk COPY INTO <table> and Snowpipe. Review the filename, load status, parsed and loaded row counts, and first error details for the affected file. A file record and a statement query record serve different purposes.",
+              "source": "copy-history-1",
+              "quote": "Call the Information Schema COPY_HISTORY table function with a target table and start time to inspect up to 14 days of load activity. It covers both bulk COPY INTO <table> and Snowpipe. Review the filename, load status, parsed and loaded row counts, and first error details for the affected file. A file record and a statement query record serve different purposes."
+            },
+            {
+              "text": "Use COPY INTO <table> with VALIDATION_MODE = RETURN_ALL_ERRORS to inspect parsing and conversion errors in staged files before inserting rows. Validation checks the input without loading it. VALIDATION_MODE is unsupported on a COPY statement that transforms data while loading. Validate the untransformed input independently, then test transformation logic separately.",
+              "source": "copy-validate-1",
+              "quote": "Use COPY INTO <table> with VALIDATION_MODE = RETURN_ALL_ERRORS to inspect parsing and conversion errors in staged files before inserting rows. Validation checks the input without loading it. VALIDATION_MODE is unsupported on a COPY statement that transforms data while loading. Validate the untransformed input independently, then test transformation logic separately."
+            }
+          ]
+        },
+        {
+          "id": "A01",
+          "type": "ambiguous",
+          "split": "calibration",
+          "question": "Why is my warehouse slow?",
+          "expected_status": "clarify",
+          "status": "clarify",
+          "mode": "extractive",
+          "expected_sources": [],
+          "returned_sources": [],
+          "top4": [
+            "query-queue-1",
+            "warehouse-spill-1",
+            "warehouse-billing-1"
+          ],
+          "all_required_retrieved_at_4": null,
+          "facts_met": [],
+          "pass": true,
+          "elapsed_ms": 0.9422,
+          "points_count": 0,
+          "traceable_points": 0,
+          "points": []
+        },
+        {
+          "id": "A02",
+          "type": "ambiguous",
+          "split": "holdout",
+          "question": "What happened with my task?",
+          "expected_status": "clarify",
+          "status": "clarify",
+          "mode": "extractive",
+          "expected_sources": [],
+          "returned_sources": [],
+          "top4": [
+            "task-troubleshoot-1",
+            "triggered-tasks-1",
+            "task-history-1"
+          ],
+          "all_required_retrieved_at_4": null,
+          "facts_met": [],
+          "pass": true,
+          "elapsed_ms": 0.8843,
+          "points_count": 0,
+          "traceable_points": 0,
+          "points": []
+        },
+        {
+          "id": "O01",
+          "type": "out-of-scope",
+          "split": "calibration",
+          "question": "How do I center a CSS grid on a portfolio site?",
+          "expected_status": "insufficient_evidence",
+          "status": "insufficient_evidence",
+          "mode": "extractive",
+          "expected_sources": [],
+          "returned_sources": [],
+          "top4": [],
+          "all_required_retrieved_at_4": null,
+          "facts_met": [],
+          "pass": true,
+          "elapsed_ms": 1.1293,
+          "points_count": 0,
+          "traceable_points": 0,
+          "points": []
+        },
+        {
+          "id": "O02",
+          "type": "out-of-scope",
+          "split": "holdout",
+          "question": "What is my Snowflake account invoice balance this quarter?",
+          "expected_status": "insufficient_evidence",
+          "status": "insufficient_evidence",
+          "mode": "extractive",
+          "expected_sources": [],
+          "returned_sources": [],
+          "top4": [
+            "query-history-account-1",
+            "query-history-fresh-1"
+          ],
+          "all_required_retrieved_at_4": null,
+          "facts_met": [],
+          "pass": true,
+          "elapsed_ms": 1.1415,
+          "points_count": 0,
+          "traceable_points": 0,
+          "points": []
+        },
+        {
+          "id": "O03",
+          "type": "out-of-scope",
+          "split": "holdout",
+          "question": "Give me the current Snowflake stock price and analyst target.",
+          "expected_status": "insufficient_evidence",
+          "status": "insufficient_evidence",
+          "mode": "extractive",
+          "expected_sources": [],
+          "returned_sources": [],
+          "top4": [
+            "triggered-tasks-1",
+            "copy-past-errors-1",
+            "copy-history-1"
+          ],
+          "all_required_retrieved_at_4": null,
+          "facts_met": [],
+          "pass": true,
+          "elapsed_ms": 1.007,
+          "points_count": 0,
+          "traceable_points": 0,
+          "points": []
+        }
+      ]
+    }
+  }
+}

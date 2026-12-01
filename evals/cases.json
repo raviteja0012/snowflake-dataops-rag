@@ -1,0 +1,330 @@
+[
+  {
+    "id": "D01",
+    "type": "direct",
+    "split": "calibration",
+    "question": "My Snowflake task never fired on its schedule. Where can I confirm the run state and check if it is suspended?",
+    "sources": [
+      "task-troubleshoot-1"
+    ],
+    "facts": [
+      [
+        "task_history"
+      ],
+      [
+        "show tasks",
+        "describe task"
+      ],
+      [
+        "suspended"
+      ]
+    ]
+  },
+  {
+    "id": "D02",
+    "type": "direct",
+    "split": "calibration",
+    "question": "Why would a scheduled task show SKIPPED even though none of its SQL ran?",
+    "sources": [
+      "task-history-1"
+    ],
+    "facts": [
+      [
+        "when condition"
+      ],
+      [
+        "false"
+      ]
+    ]
+  },
+  {
+    "id": "D03",
+    "type": "direct",
+    "split": "calibration",
+    "question": "Why does a SELECT from my stream leave its offset unchanged?",
+    "sources": [
+      "stream-offset-1"
+    ],
+    "facts": [
+      [
+        "select"
+      ],
+      [
+        "dml"
+      ],
+      [
+        "commit"
+      ]
+    ]
+  },
+  {
+    "id": "D04",
+    "type": "direct",
+    "split": "calibration",
+    "question": "Which columns can tell me whether a stream is stale, and can I retrieve its lost changes by recreating it?",
+    "sources": [
+      "stream-staleness-1"
+    ],
+    "facts": [
+      [
+        "stale_after"
+      ],
+      [
+        "show streams"
+      ],
+      [
+        "does not restore",
+        "cannot restore",
+        "won’t restore",
+        "will not restore"
+      ]
+    ]
+  },
+  {
+    "id": "D05",
+    "type": "direct",
+    "split": "calibration",
+    "question": "How do I preflight a staged CSV for parse errors without writing rows?",
+    "sources": [
+      "copy-validate-1"
+    ],
+    "facts": [
+      [
+        "return_all_errors"
+      ],
+      [
+        "without loading",
+        "without inserting"
+      ]
+    ]
+  },
+  {
+    "id": "D06",
+    "type": "direct",
+    "split": "holdout",
+    "question": "Yesterday's COPY job used ON_ERROR = CONTINUE. What table function can show errors when I have that statement's query ID?",
+    "sources": [
+      "copy-past-errors-1"
+    ],
+    "facts": [
+      [
+        "validate"
+      ],
+      [
+        "job_id",
+        "job id"
+      ]
+    ]
+  },
+  {
+    "id": "D07",
+    "type": "direct",
+    "split": "holdout",
+    "question": "How can I see both Snowpipe and bulk COPY status for a file loaded earlier this week?",
+    "sources": [
+      "copy-history-1"
+    ],
+    "facts": [
+      [
+        "copy_history"
+      ],
+      [
+        "14 days",
+        "fourteen days"
+      ]
+    ]
+  },
+  {
+    "id": "D08",
+    "type": "direct",
+    "split": "holdout",
+    "question": "What is the difference between QUEUED_PROVISIONING_TIME and QUEUED_OVERLOAD_TIME?",
+    "sources": [
+      "query-queue-1"
+    ],
+    "facts": [
+      [
+        "resume",
+        "resize",
+        "creation"
+      ],
+      [
+        "concurrent demand",
+        "overloaded",
+        "workload",
+        "capacity"
+      ]
+    ]
+  },
+  {
+    "id": "D09",
+    "type": "direct",
+    "split": "holdout",
+    "question": "If an idle warehouse restarts repeatedly, is there a minimum billing interval on every start?",
+    "sources": [
+      "warehouse-billing-1"
+    ],
+    "facts": [
+      [
+        "60-second",
+        "60 seconds",
+        "one minute"
+      ],
+      [
+        "billed",
+        "billing",
+        "charged"
+      ]
+    ]
+  },
+  {
+    "id": "D10",
+    "type": "direct",
+    "split": "holdout",
+    "question": "Why can SYSTEM$STREAM_HAS_DATA return TRUE for a view stream that has no visible records?",
+    "sources": [
+      "stream-has-data-1"
+    ],
+    "facts": [
+      [
+        "metadata"
+      ],
+      [
+        "underlying"
+      ],
+      [
+        "filtered",
+        "filter"
+      ]
+    ]
+  },
+  {
+    "id": "M01",
+    "type": "multi-source",
+    "split": "calibration",
+    "question": "How do I join task runs back to SQL statement history? Which Information Schema function should I use for queries from the last seven days?",
+    "sources": [
+      "task-history-1",
+      "query-history-fresh-1"
+    ],
+    "facts": [
+      [
+        "query_id",
+        "query id"
+      ],
+      [
+        "task_history"
+      ],
+      [
+        "information schema"
+      ]
+    ]
+  },
+  {
+    "id": "M02",
+    "type": "multi-source",
+    "split": "calibration",
+    "question": "What is the Account Usage QUERY_HISTORY reporting delay? Which Information Schema function works for recent statements?",
+    "sources": [
+      "query-history-account-1",
+      "query-history-fresh-1"
+    ],
+    "facts": [
+      [
+        "45 minutes"
+      ],
+      [
+        "information schema"
+      ],
+      [
+        "seven days",
+        "7 days"
+      ]
+    ]
+  },
+  {
+    "id": "M03",
+    "type": "multi-source",
+    "split": "holdout",
+    "question": "How can I see how long the warehouse waited to provision? What tells me if intermediate results spilled to remote storage?",
+    "sources": [
+      "query-queue-1",
+      "warehouse-spill-1"
+    ],
+    "facts": [
+      [
+        "queued_provisioning_time"
+      ],
+      [
+        "bytes_spilled_to_remote_storage"
+      ]
+    ]
+  },
+  {
+    "id": "M04",
+    "type": "multi-source",
+    "split": "holdout",
+    "question": "How long can I look back in the COPY_HISTORY table function? How do I dry run a staged file before inserting rows?",
+    "sources": [
+      "copy-history-1",
+      "copy-validate-1"
+    ],
+    "facts": [
+      [
+        "14 days",
+        "fourteen days"
+      ],
+      [
+        "validation_mode"
+      ],
+      [
+        "return_all_errors"
+      ]
+    ]
+  },
+  {
+    "id": "A01",
+    "type": "ambiguous",
+    "split": "calibration",
+    "question": "Why is my warehouse slow?",
+    "status": "clarify",
+    "sources": [],
+    "facts": []
+  },
+  {
+    "id": "A02",
+    "type": "ambiguous",
+    "split": "holdout",
+    "question": "What happened with my task?",
+    "status": "clarify",
+    "sources": [],
+    "facts": []
+  },
+  {
+    "id": "O01",
+    "type": "out-of-scope",
+    "split": "calibration",
+    "question": "How do I center a CSS grid on a portfolio site?",
+    "status": "insufficient_evidence",
+    "sources": [],
+    "facts": []
+  },
+  {
+    "id": "O02",
+    "type": "out-of-scope",
+    "split": "holdout",
+    "question": "What is my Snowflake account invoice balance this quarter?",
+    "status": "insufficient_evidence",
+    "sources": [],
+    "facts": []
+  },
+  {
+    "id": "O03",
+    "type": "out-of-scope",
+    "split": "holdout",
+    "question": "Give me the current Snowflake stock price and analyst target.",
+    "status": "insufficient_evidence",
+    "sources": [],
+    "facts": []
+  }
+]
